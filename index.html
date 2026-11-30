@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テーマ辞典｜50のデザインスタイル</title>
+<style>
+:root{
+  --kinari:#F6F1E5; --kinari2:#EFE7D3; --shu:#C0451F; --ai:#2E4A7A;
+  --ink:#2B2620; --mut:#6E6455;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--kinari); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  line-height:1.7;
+}
+/* 青海波（控えめ） */
+header{
+  background:
+    radial-gradient(circle at 25px -10px, transparent 24px, rgba(46,74,122,.10) 25px, rgba(46,74,122,.10) 27px, transparent 28px),
+    radial-gradient(circle at 75px -10px, transparent 24px, rgba(46,74,122,.10) 25px, rgba(46,74,122,.10) 27px, transparent 28px),
+    linear-gradient(var(--kinari2),var(--kinari2));
+  background-size:100px 50px,100px 50px,100% 100%;
+  border-bottom:3px solid var(--shu);
+  padding:44px 20px 30px; text-align:center;
+}
+header h1{margin:0 0 6px; font-size:2rem; letter-spacing:.14em; color:var(--ai)}
+header h1 .accent{color:var(--shu)}
+header p{margin:4px auto; max-width:640px; color:var(--mut); font-size:.92rem}
+main{max-width:1060px; margin:0 auto; padding:24px 16px 64px}
+h2.sec{
+  font-size:1.25rem; color:var(--ai); border-left:6px solid var(--shu);
+  padding-left:10px; margin:40px 0 6px;
+}
+p.sec-note{color:var(--mut); font-size:.88rem; margin:0 0 18px}
+.grid{display:grid; gap:18px}
+.grid-big{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.grid-small{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+article{
+  background:#FFFDF7; border:1px solid #DDD2B8; border-radius:10px;
+  padding:16px 16px 14px; scroll-margin-top:16px;
+}
+article h3{margin:0 0 2px; font-size:1.05rem; color:var(--ink)}
+article h3 .en{color:var(--shu); font-size:.82rem; letter-spacing:.06em; display:block}
+.def{font-weight:600; margin:6px 0 4px; font-size:.93rem}
+.feat{margin:4px 0; padding-left:1.1em; font-size:.85rem; color:#4A4234}
+.feat li{margin:1px 0}
+.memo{
+  margin-top:10px; font-size:.82rem; background:var(--kinari2);
+  border-left:4px solid var(--ai); padding:6px 10px; border-radius:0 6px 6px 0;
+}
+.memo b{color:var(--ai)}
+.sample{margin:12px 0 4px; border-radius:8px; overflow:hidden}
+.ui{padding:16px; font-family:sans-serif}
+.ui-card{border-radius:10px; padding:14px 16px}
+.ui-title{font-size:1.05rem; font-weight:700; margin-bottom:6px}
+.ui-text{font-size:.82rem; margin:0 0 12px; line-height:1.6}
+.ui-btn{
+  display:inline-block; border:none; cursor:pointer; font-size:.85rem;
+  padding:8px 18px; border-radius:6px; font-family:inherit;
+}
+nav.toc{
+  background:#FFFDF7; border:1px solid #DDD2B8; border-radius:10px;
+  padding:14px 18px; font-size:.85rem;
+}
+nav.toc a{color:var(--ai); text-decoration:none; margin-right:.7em; white-space:nowrap}
+nav.toc a:hover{color:var(--shu); text-decoration:underline}
+footer{
+  text-align:center; color:var(--mut); font-size:.8rem;
+  padding:24px 16px 40px; border-top:1px solid #DDD2B8;
+}
+footer a{color:var(--ai)}
+
+/* ===== 標準8 ===== */
+/* フラットデザイン */
+.s-flat .ui{background:#ECEFF1}
+.s-flat .ui-card{background:#fff; border-radius:4px}
+.s-flat .ui-title{color:#263238}
+.s-flat .ui-text{color:#546E7A}
+.s-flat .ui-btn{background:#2196F3; color:#fff; border-radius:4px}
+/* グラスモーフィズム */
+.s-glass .ui{background:linear-gradient(135deg,#7B61FF,#FF61A6 55%,#FFC24B)}
+.s-glass .ui-card{
+  background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(8px); border-radius:16px; color:#fff;
+  box-shadow:0 8px 24px rgba(31,38,135,.25);
+}
+.s-glass .ui-text{color:rgba(255,255,255,.92)}
+.s-glass .ui-btn{background:rgba(255,255,255,.85); color:#5B3DF0; border-radius:999px; font-weight:700}
+/* ニューモーフィズム */
+.s-neu .ui{background:#E0E5EC}
+.s-neu .ui-card{
+  background:#E0E5EC; border-radius:20px;
+  box-shadow:8px 8px 16px #B8BEC7,-8px -8px 16px #FFFFFF;
+}
+.s-neu .ui-title{color:#4A5568}
+.s-neu .ui-text{color:#718096}
+.s-neu .ui-btn{
+  background:#E0E5EC; color:#4A5568; border-radius:999px;
+  box-shadow:4px 4px 8px #B8BEC7,-4px -4px 8px #FFFFFF; font-weight:700;
+}
+/* ニューブルータリズム */
+.s-neub .ui{background:#FFF3B0}
+.s-neub .ui-card{background:#fff; border:3px solid #000; border-radius:0; box-shadow:6px 6px 0 #000}
+.s-neub .ui-title{color:#000}
+.s-neub .ui-text{color:#222}
+.s-neub .ui-btn{background:#FF4911; color:#fff; border:3px solid #000; border-radius:0; box-shadow:3px 3px 0 #000; font-weight:700}
+/* ミニマリズム */
+.s-mini .ui{background:#FAFAF7}
+.s-mini .ui-card{background:transparent; border-radius:0; padding:20px 8px}
+.s-mini .ui-title{color:#1A1A1A; font-weight:500; letter-spacing:.12em}
+.s-mini .ui-text{color:#8A8A8A}
+.s-mini .ui-btn{background:transparent; color:#1A1A1A; border:1px solid #1A1A1A; border-radius:999px}
+/* スキューモーフィズム */
+.s-skeuo .ui{background:#3A3A3C repeating-linear-gradient(45deg,#3A3A3C 0 10px,#353537 10px 20px)}
+.s-skeuo .ui-card{
+  background:linear-gradient(#FDFDFB,#E9E4D8); border-radius:8px;
+  border:1px solid #8E8E93; box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(0,0,0,.5);
+}
+.s-skeuo .ui-title{color:#333; text-shadow:0 1px 0 #fff}
+.s-skeuo .ui-text{color:#555}
+.s-skeuo .ui-btn{
+  background:linear-gradient(#8FC7F2,#2F7CD6); color:#fff; font-weight:700;
+  border:1px solid #1B5CB8; border-radius:8px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.35);
+  text-shadow:0 -1px 0 rgba(0,0,0,.35);
+}
+/* Web 2.0グロス */
+.s-web2 .ui{background:linear-gradient(#DFF2FF,#A8D8FF)}
+.s-web2 .ui-card{background:rgba(255,255,255,.85); border:1px solid #7FB8E8; border-radius:14px; box-shadow:0 3px 8px rgba(30,90,160,.25)}
+.s-web2 .ui-title{color:#0B5CAD}
+.s-web2 .ui-text{color:#33648C}
+.s-web2 .ui-btn{
+  background:linear-gradient(#B8E986 50%,#7ED321 50%); color:#fff; font-weight:700;
+  border:1px solid #5DA312; border-radius:999px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(0,0,0,.2);
+  text-shadow:0 -1px 0 rgba(0,0,0,.25);
+}
+/* サイバーミニマリズム */
+.s-cybermin .ui{background:#0B0F19}
+.s-cybermin .ui-card{background:#111827; border:1px solid #1F2937; border-radius:12px}
+.s-cybermin .ui-title{
+  background:linear-gradient(90deg,#38BDF8,#A78BFA); -webkit-background-clip:text;
+  background-clip:text; color:transparent;
+}
+.s-cybermin .ui-text{color:#9CA3AF}
+.s-cybermin .ui-btn{background:linear-gradient(90deg,#2563EB,#7C3AED); color:#fff; border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>テーマ<span class="accent">辞典</span></h1>
+  <p>50のデザインスタイル総まとめ ― アプリ開発の指示出しのための語彙集。</p>
+  <p>出典：FASHIONSNAP「デザインの引き出しが広がる、50の主要デザインスタイル総まとめ」の分類をもとに、特徴は要約し、ミニUIサンプルとアプリ向けメモを付けたもの。</p>
+</header>
+<main>
+<nav class="toc">
+  <b>標準8：</b>
+  <a href="#flat">フラット</a><a href="#glassmorphism">グラスモーフィズム</a><a href="#neumorphism">ニューモーフィズム</a><a href="#neubrutalism">ニューブルータリズム</a><a href="#minimalism">ミニマリズム</a><a href="#skeuomorphism">スキューモーフィズム</a><a href="#web2-gloss">Web 2.0グロス</a><a href="#cyberminimalism">サイバーミニマリズム</a><br>
+  <b>全50索引：</b>
+  <a href="#swiss">Swiss</a><a href="#bauhaus">Bauhaus</a><a href="#constructivism">構成主義</a><a href="#art-deco">アール・デコ</a><a href="#art-nouveau">アール・ヌーヴォー</a><a href="#modernism">モダニズム</a><a href="#brutalism">ブルータリズム</a><a href="#mid-century">ミッドセンチュリー</a><a href="#retro-70s">70年代レトロ</a><a href="#experimental-type">実験的タイポグラフィ</a><a href="#editorial-80s">80年代エディトリアル</a><a href="#punk">パンク</a><a href="#postmodernism">ポスト・モダニズム</a><a href="#deconstructivism">脱構築主義</a><a href="#psychedelic">サイケデリック</a><a href="#synthwave">シンセウェーブ</a><a href="#italo-disco">イタロ・ディスコ</a><a href="#new-wave">ニュー・ウェーブ</a><a href="#pop-art">ポップアート</a><a href="#memphis">メンフィス</a><a href="#grunge">グランジ</a><a href="#web1">Web 1.0</a><a href="#y2k">Y2K</a><a href="#bubbleglam">バブルグラム</a><a href="#cyberpop">サイバーポップ</a><a href="#chromecore">クロームコア</a><a href="#vaporwave">ヴェイパーウェイヴ</a><a href="#cyberpunk">サイバーパンク</a><a href="#luxury-minimal">ラグジュアリー・ミニマル</a><a href="#maximalism">マキシマリズム</a><a href="#gothic">ゴシック</a><a href="#tec-spec">テック・スペック</a><a href="#genx-soft-club">Gen X Soft Club</a><a href="#future-funk">フューチャーファンク</a><a href="#type-doodles">タイプ・ドゥードゥル</a><a href="#surveillance">サーベイランス</a><a href="#steampunk">スチームパンク</a><a href="#acid">アシッド</a><a href="#glitch">グリッチ</a><a href="#kidcore">キッドコア</a><a href="#naive">ナイーブ</a><a href="#blueprint">ブループリント</a>
+</nav>
+
+<h2 class="sec">標準8 ― アプリUIにそのまま効く様式</h2>
+<p class="sec-note">日常のアプリ画面の方向性を決める8つ。サンプルは大きめ表示。</p>
+<div class="grid grid-big">
+
+<article id="flat">
+  <h3><span class="en">FLAT DESIGN</span>フラットデザイン</h3>
+  <p class="def">影も質感も排し、色面と図形だけで構成する現代UIの標準形。</p>
+  <ul class="feat">
+    <li>グラデーションやドロップシャドウを使わない平坦な色面</li>
+    <li>シンプルなベクター図形と明快な配色</li>
+    <li>マテリアルデザインの土台になった考え方</li>
+  </ul>
+  <div class="sample s-flat"><div class="ui"><div class="ui-card">
+    <div class="ui-title">見出しテキスト</div>
+    <p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p>
+    <button class="ui-btn">ボタン</button>
+  </div></div></div>
+  <p class="memo"><b>アプリでは：</b>迷ったらこれ。たび帖・買い帖の現行UIもこの系譜。可読性と実装コストのバランスが最良。</p>
+</article>
+
+<article id="glassmorphism">
+  <h3><span class="en">GLASSMORPHISM</span>グラスモーフィズム</h3>
+  <p class="def">すりガラス越しに見えるような、半透明＋ぼかしのレイヤー表現。</p>
+  <ul class="feat">
+    <li>背景が透ける半透明の面とブラー（ぼかし）</li>
+    <li>細い白い境界線と柔らかい影で浮遊感を出す</li>
+    <li>macOS Big Sur や Windows 11 で採用され広まった</li>
+  </ul>
+  <div class="sample s-glass"><div class="ui"><div class="ui-card">
+    <div class="ui-title">見出しテキスト</div>
+    <p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p>
+    <button class="ui-btn">ボタン</button>
+  </div></div></div>
+  <p class="memo"><b>アプリでは：</b>オーバーレイやモーダルに効く。背景が地味だと効果が出ないので、写真や色面の上でのみ使う。</p>
+</article>
+
+<article id="neumorphism">
+  <h3><span class="en">NEUMORPHISM</span>ニューモーフィズム</h3>
+  <p class="def">背景から要素が押し出されたように見える、柔らかい双方向の影。</p>
+  <ul class="feat">
+    <li>明と暗、二方向の影だけで立体感を作る</li>
+    <li>背景と要素が同色で、境界は影のみ</li>
+    <li>ミニマルで柔らかいが、コントラストは弱くなりがち</li>
+  </ul>
+  <div class="sample s-neu"><div class="ui"><div class="ui-card">
+    <div class="ui-title">見出しテキスト</div>
+    <p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p>
+    <button class="ui-btn">ボタン</button>
+  </div></div></div>
+  <p class="memo"><b>アプリでは：</b>見た目は映えるが実務には弱い。押せる要素とそうでない要素の区別がつきにくいので、装飾面に限定。</p>
+</article>
+
+<article id="neubrutalism">
+  <h3><span class="en">NEUBRUTALISM</span>ニューブルータリズム</h3>
+  <p class="def">太い黒枠・原色・ベタ影で、洗練を意図的に避けた現代の様式。</p>
+  <ul class="feat">
+    <li>太い黒い輪郭線と、ずらしたベタ塗りの影</li>
+    <li>鮮やかすぎる原色の組み合わせ</li>
+    <li>Figma や Gumroad のサイトで知られる</li>
+  </ul>
+  <div class="sample s-neub"><div class="ui"><div class="ui-card">
+    <div class="ui-title">見出しテキスト</div>
+    <p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p>
+    <button class="ui-btn">ボタン</button>
+  </div></div></div>
+  <p class="memo"><b>アプリでは：</b>若向け・開発者向けツールと好相性。視認性は高いが品位は下がるので、ブランドの性格とセットで判断。</p>
+</article>
+
+<article id="minimalism">
+  <h3><span class="en">MINIMALISM</span>ミニマリズム</h3>
+  <p class="def">要素を必要最小限まで削り、余白そのものを表現にする様式。</p>
+  <ul class="feat">
+    <li>装飾を排し、余白と配置で核心を伝える</li>
+    <li>色数は少なく、タイポグラフィが主役</li>
+    <li>ディーター・ラムスや原研哉の仕事が象徴</li>
+  </ul>
+  <div class="sample s-mini"><div class="ui"><div class="ui-card">
+    <div class="ui-title">見出しテキスト</div>
+    <p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p>
+    <button class="ui-btn">ボタン</button>
+  </div></div></div>
+  <p class="memo"><b>アプリでは：</b>「説明を足さない」大樹のUI方針と直結。ただし削りすぎると操作の手がかりが消えるので、階層設計が前提。</p>
+</article>
+
+<article id="skeuomorphism">
+  <h3><span class="en">SKEUOMORPHISM</span>スキューモーフィズム</h3>
+  <p class="def">革・金属・ガラスなど現実の質感を忠実に模した、初期スマホUIの様式。</p>
+  <ul class="feat">
+    <li>実素材の質感・光沢・影を細部まで再現</li>
+    <li>現実の物の見た目が、そのまま使い方の手がかりになる</li>
+    <li>ジョブズ時代の Apple デザインが代表</li>
+  </ul>
+  <div class="sample s-skeuo"><div class="ui"><div class="ui-card">
+    <div class="ui-title">見出しテキスト</div>
+    <p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p>
+    <button class="ui-btn">ボタン</button>
+  </div></div></div>
+  <p class="memo"><b>アプリでは：</b>今は懐古枠。ただし楽器・電卓など「実物がある道具」系アプリでは、今も直感性で勝つ場面がある。</p>
+</article>
+
+<article id="web2-gloss">
+  <h3><span class="en">WEB 2.0 GLOSS</span>Web 2.0グロス</h3>
+  <p class="def">光沢グラデーションと鏡面反射で彩られた、2000年代中盤のWeb様式。</p>
+  <ul class="feat">
+    <li>上半分が明るい、つやつやのボタン</li>
+    <li>角丸・反射・ドロップシャドウの多用</li>
+    <li>初期 iOS の UI がこの空気を持つ</li>
+  </ul>
+  <div class="sample s-web2"><div class="ui"><div class="ui-card">
+    <div class="ui-title">見出しテキスト</div>
+    <p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p>
+    <button class="ui-btn">ボタン</button>
+  </div></div></div>
+  <p class="memo"><b>アプリでは：</b>「懐かしいWeb感」を狙うときの指定に。当時の再現としては正確だが、今の標準とは明確に違う顔になる。</p>
+</article>
+
+<article id="cyberminimalism">
+  <h3><span class="en">CYBERMINIMALISM</span>サイバーミニマリズム</h3>
+  <p class="def">暗い背景に光るグラデーション。ハイテク感を最小要素で出す様式。</p>
+  <ul class="feat">
+    <li>ダークな地に、発光感のあるグラデーションを一点投入</li>
+    <li>要素は少なく、余白は広く、文字は細く</li>
+    <li>Stripe などテック企業のサイトが代表例</li>
+  </ul>
+  <div class="sample s-cybermin"><div class="ui"><div class="ui-card">
+    <div class="ui-title">見出しテキスト</div>
+    <p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p>
+    <button class="ui-btn">ボタン</button>
+  </div></div></div>
+  <p class="memo"><b>アプリでは：</b>ダークテーマの方向性として有力。たび帖の「夜の藍」を今風に寄せるなら、この発光グラデの使い方が参考になる。</p>
+</article>
+</div>
+
+<h2 class="sec">全50 ― 残り42スタイル</h2>
+<p class="sec-note">世界観づくり（ゲーム・Web・イラスト）や、部分的な味付けの指定に使う語彙。コンパクト表示。</p>
+<div class="grid grid-small">
+
+<style>
+/* ===== 残り42 ===== */
+.s-swiss .ui{background:#fff}
+.s-swiss .ui-card{background:#fff;border-radius:0;border-top:6px solid #E2001A;padding-left:0}
+.s-swiss .ui-title{font-family:Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+.s-swiss .ui-text{color:#333}
+.s-swiss .ui-btn{background:#E2001A;color:#fff;border-radius:0;font-weight:700}
+.s-bauhaus .ui{background:#F0E6D2}
+.s-bauhaus .ui-card{background:#fff;border:3px solid #1A1A1A;border-radius:0;box-shadow:8px 8px 0 #D22630}
+.s-bauhaus .ui-title{color:#1A1A1A;text-transform:uppercase;letter-spacing:.08em}
+.s-bauhaus .ui-text{color:#444}
+.s-bauhaus .ui-btn{background:#10479C;color:#fff;border-radius:50%;width:64px;height:64px;padding:0;font-weight:700}
+.s-construct .ui{background:#EDE6D6}
+.s-construct .ui-card{background:#D22630;border-radius:0;transform:rotate(-2deg)}
+.s-construct .ui-title{color:#fff;text-transform:uppercase;font-size:1.3rem}
+.s-construct .ui-text{color:#FFE9E9}
+.s-construct .ui-btn{background:#111;color:#fff;border-radius:0;font-weight:700;transform:rotate(2deg)}
+.s-deco .ui{background:#101820}
+.s-deco .ui-card{background:#101820;border:2px solid #C9A227;border-radius:0;color:#E8D9A0;box-shadow:inset 0 0 0 4px #101820,inset 0 0 0 6px #C9A227}
+.s-deco .ui-title{letter-spacing:.3em;text-align:center;color:#C9A227}
+.s-deco .ui-text{color:#CBBD85;text-align:center}
+.s-deco .ui-btn{display:block;margin:0 auto;background:transparent;color:#C9A227;border:1px solid #C9A227;border-radius:0;letter-spacing:.2em}
+.s-nouveau .ui{background:#EFE9DC}
+.s-nouveau .ui-card{background:#FBF7EE;border:2px solid #7A8450;border-radius:48% 52% 55% 45%/12% 12% 14% 14%}
+.s-nouveau .ui-title{font-family:Georgia,serif;font-style:italic;color:#5B6236}
+.s-nouveau .ui-text{color:#6B7050}
+.s-nouveau .ui-btn{background:#7A8450;color:#FBF7EE;border-radius:999px;font-family:Georgia,serif;font-style:italic}
+.s-modern .ui{background:#F4F4F4}
+.s-modern .ui-card{background:#fff;border-radius:0;border-left:10px solid #000}
+.s-modern .ui-title{font-weight:800;letter-spacing:-.01em}
+.s-modern .ui-text{color:#555}
+.s-modern .ui-btn{background:#000;color:#fff;border-radius:0}
+.s-brutal .ui{background:#C8C8C8}
+.s-brutal .ui-card{background:#AFAFAF;border:2px solid #555;border-radius:0;box-shadow:inset 2px 2px 0 #DDD,inset -2px -2px 0 #777}
+.s-brutal .ui-title{font-family:"Courier New",monospace;text-transform:uppercase}
+.s-brutal .ui-text{font-family:"Courier New",monospace;color:#222}
+.s-brutal .ui-btn{background:#8A8A8A;border:2px outset #CCC;border-radius:0;font-family:"Courier New",monospace}
+.s-midcentury .ui{background:#E8DCC3}
+.s-midcentury .ui-card{background:#F7F1E1;border-radius:4px 40px 4px 40px;border:1px solid #C8B88F}
+.s-midcentury .ui-title{color:#B5541E;font-family:Georgia,serif}
+.s-midcentury .ui-text{color:#6E6250}
+.s-midcentury .ui-btn{background:#5F7A61;color:#fff;border-radius:999px}
+.s-retro70 .ui{background:#F3D9A4}
+.s-retro70 .ui-card{background:#FBEDCB;border-radius:24px;border:3px solid #B5541E}
+.s-retro70 .ui-title{color:#8C3B0F;font-family:Georgia,serif;font-weight:900}
+.s-retro70 .ui-text{color:#7A4A21}
+.s-retro70 .ui-btn{background:linear-gradient(#E8833A,#C85A17);color:#FFF3D6;border-radius:999px;font-weight:700;border:2px solid #8C3B0F}
+.s-exptype .ui{background:#FFF}
+.s-exptype .ui-card{background:#fff;border-radius:0}
+.s-exptype .ui-title{font-size:1.5rem;line-height:.95;transform:rotate(-4deg);letter-spacing:-.03em}
+.s-exptype .ui-title::after{content:" !?";color:#E2001A}
+.s-exptype .ui-text{color:#333;max-width:75%;margin-left:auto;transform:rotate(1deg)}
+.s-exptype .ui-btn{background:#111;color:#fff;border-radius:0;transform:rotate(-3deg)}
+.s-editorial .ui{background:#FBFAF7}
+.s-editorial .ui-card{background:transparent;border-radius:0;padding:22px 10px}
+.s-editorial .ui-title{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.35rem}
+.s-editorial .ui-text{font-family:Georgia,serif;color:#666}
+.s-editorial .ui-btn{background:transparent;color:#111;border:none;border-bottom:1px solid #111;border-radius:0;padding:4px 2px;letter-spacing:.15em}
+.s-punk .ui{background:#E8E3D5}
+.s-punk .ui-card{background:#111;color:#F2EDE0;border-radius:0;transform:rotate(-1deg)}
+.s-punk .ui-title{font-family:"Courier New",monospace;background:#F2EDE0;color:#111;display:inline-block;padding:0 8px;letter-spacing:.2em}
+.s-punk .ui-text{color:#D8D2C0;font-family:"Courier New",monospace}
+.s-punk .ui-btn{background:#E2001A;color:#fff;border-radius:0;transform:rotate(2deg);font-weight:700}
+.s-postmod .ui{background:#F5E663}
+.s-postmod .ui-card{background:#7BD3EA;border-radius:0 36px 0 36px;transform:rotate(1deg);border:2px dashed #E56399}
+.s-postmod .ui-title{color:#5B2EE5;font-style:italic}
+.s-postmod .ui-text{color:#234}
+.s-postmod .ui-btn{background:#E56399;color:#fff;border-radius:50% 50% 50% 0;transform:rotate(-3deg)}
+.s-decon .ui{background:#EDEDED}
+.s-decon .ui-card{background:#fff;border-radius:0;transform:skewX(-4deg);border-top:8px solid #111;border-right:22px solid #D22630}
+.s-decon .ui-title{transform:translateX(10px) rotate(-2deg);color:#111}
+.s-decon .ui-text{color:#555;transform:skewX(2deg)}
+.s-decon .ui-btn{background:#111;color:#fff;border-radius:0;transform:translateY(4px) rotate(2deg)}
+.s-psych .ui{background:repeating-radial-gradient(circle at 30% 40%,#FF61A6 0 14px,#FFC24B 14px 28px,#4ECDC4 28px 42px)}
+.s-psych .ui-card{background:rgba(255,255,255,.88);border-radius:50% 50% 46% 54%/40% 42% 58% 60%}
+.s-psych .ui-title{color:#7B2CBF;transform:rotate(-3deg)}
+.s-psych .ui-text{color:#5A189A}
+.s-psych .ui-btn{background:#FF006E;color:#fff;border-radius:999px;transform:rotate(2deg);font-weight:700}
+.s-synthwave .ui{background:linear-gradient(#0D0221 55%,#2B0F54)}
+.s-synthwave .ui-card{background:rgba(20,4,44,.85);border:1px solid #FF2975;border-radius:6px;box-shadow:0 0 18px rgba(255,41,117,.5)}
+.s-synthwave .ui-title{color:#F9C80E;text-shadow:0 0 8px #FF2975,2px 2px 0 #05D9E8;letter-spacing:.1em}
+.s-synthwave .ui-text{color:#D8B4FE}
+.s-synthwave .ui-btn{background:linear-gradient(90deg,#FF2975,#FF9E00);color:#fff;border-radius:4px;font-weight:700;box-shadow:0 0 12px rgba(255,158,0,.6)}
+.s-italo .ui{background:linear-gradient(120deg,#00C2A8,#FFD23F 60%,#FF5964)}
+.s-italo .ui-card{background:rgba(255,255,255,.9);border-radius:18px;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.s-italo .ui-title{color:#E5383B;font-style:italic}
+.s-italo .ui-text{color:#444}
+.s-italo .ui-btn{background:#E5383B;color:#fff;border-radius:999px;font-weight:700;letter-spacing:.1em}
+.s-newwave .ui{background:#FFF}
+.s-newwave .ui-card{background:#FFE93D;border-radius:0;clip-path:polygon(0 0,100% 4%,98% 100%,2% 96%)}
+.s-newwave .ui-title{color:#1D3557}
+.s-newwave .ui-text{color:#333}
+.s-newwave .ui-btn{background:#E63946;color:#fff;border-radius:0;transform:rotate(-2deg);font-weight:700}
+.s-popart .ui{background:#FFE93D}
+.s-popart .ui-card{background:#fff;border:3px solid #111;border-radius:0;box-shadow:7px 7px 0 #E63946}
+.s-popart .ui-title{color:#1D4ED8;-webkit-text-stroke:.5px #111}
+.s-popart .ui-text{color:#111;font-weight:600}
+.s-popart .ui-btn{background:#E63946;color:#fff;border:3px solid #111;border-radius:0;font-weight:900;box-shadow:3px 3px 0 #111}
+.s-memphis .ui{background:#FDF6E3}
+.s-memphis .ui-card{background:#B8F1CC;border-radius:12px;border:2px solid #111;position:relative}
+.s-memphis .ui-title{color:#111}
+.s-memphis .ui-text{color:#333}
+.s-memphis .ui-btn{background:#FF8FA3;color:#111;border:2px solid #111;border-radius:999px;font-weight:700}
+.s-grunge .ui{background:#4A4238}
+.s-grunge .ui-card{background:#CFC6B4;border-radius:1px;transform:rotate(-.6deg);box-shadow:3px 4px 0 rgba(0,0,0,.45);border:1px solid #8A7D68}
+.s-grunge .ui-title{font-family:"Courier New",monospace;color:#2E2820;text-decoration:line-through wavy rgba(0,0,0,.3)}
+.s-grunge .ui-text{color:#4A4234;font-family:"Courier New",monospace}
+.s-grunge .ui-btn{background:#2E2820;color:#CFC6B4;border-radius:1px;font-family:"Courier New",monospace;transform:rotate(1deg)}
+.s-web1 .ui{background:#C0C0C0;font-family:"Times New Roman",serif}
+.s-web1 .ui-card{background:#FFFFE1;border:2px outset #EFEFEF;border-radius:0}
+.s-web1 .ui-title{color:#0000EE;text-decoration:underline;font-size:1.15rem}
+.s-web1 .ui-text{color:#000}
+.s-web1 .ui-btn{background:#C0C0C0;border:2px outset #EFEFEF;border-radius:0;font-family:inherit;color:#000}
+.s-y2k .ui{background:linear-gradient(160deg,#DFF6FF,#FFD6F5)}
+.s-y2k .ui-card{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(190,230,255,.75));border:1px solid #9AD1EA;border-radius:22px;box-shadow:inset 0 2px 6px #fff,0 6px 14px rgba(90,160,220,.35)}
+.s-y2k .ui-title{color:#2B6CB0;letter-spacing:.05em}
+.s-y2k .ui-text{color:#4A6B8A}
+.s-y2k .ui-btn{background:linear-gradient(#FFFFFF,#BEE3F8);color:#2B6CB0;border:1px solid #90CDF4;border-radius:999px;font-weight:700;box-shadow:inset 0 1px 3px #fff}
+.s-bubbleglam .ui{background:#FFE4F1}
+.s-bubbleglam .ui-card{background:#FFF5FA;border:2px solid #FFAFCC;border-radius:26px;box-shadow:0 6px 0 #FFC8DD}
+.s-bubbleglam .ui-title{color:#E75480}
+.s-bubbleglam .ui-text{color:#A2677F}
+.s-bubbleglam .ui-btn{background:linear-gradient(#FFC8DD,#FF8FAB);color:#fff;border-radius:999px;font-weight:700;border:1px solid #FFAFCC}
+.s-cyberpop .ui{background:#0F0529}
+.s-cyberpop .ui-card{background:#1B0B3D;border:1px solid #FF2E97;border-radius:10px;box-shadow:0 0 16px rgba(255,46,151,.45)}
+.s-cyberpop .ui-title{color:#00E5FF;text-shadow:0 0 6px #00E5FF}
+.s-cyberpop .ui-text{color:#D6C9F5}
+.s-cyberpop .ui-btn{background:#FF2E97;color:#fff;border-radius:6px;font-weight:700;box-shadow:0 0 10px rgba(255,46,151,.7)}
+.s-chrome .ui{background:linear-gradient(150deg,#23272F,#3A3F47)}
+.s-chrome .ui-card{background:linear-gradient(160deg,#F8FAFC,#94A3B8 45%,#E2E8F0 60%,#64748B);border-radius:28px;border:1px solid #CBD5E1}
+.s-chrome .ui-title{color:#1E293B;letter-spacing:.04em}
+.s-chrome .ui-text{color:#334155}
+.s-chrome .ui-btn{background:linear-gradient(#F1F5F9,#94A3B8);color:#0F172A;border:1px solid #CBD5E1;border-radius:999px;font-weight:700}
+.s-vapor .ui{background:linear-gradient(#2A1A5E,#FF71CE 130%)}
+.s-vapor .ui-card{background:rgba(38,20,80,.72);border:1px solid #01CDFE;border-radius:4px;color:#FDE8FF}
+.s-vapor .ui-title{color:#FF71CE;letter-spacing:.25em;font-weight:400}
+.s-vapor .ui-text{color:#CDB4F0}
+.s-vapor .ui-btn{background:transparent;color:#05FFA1;border:1px solid #05FFA1;border-radius:2px;letter-spacing:.15em}
+.s-cyberpunk .ui{background:#0A0A12}
+.s-cyberpunk .ui-card{background:#12121E;border:1px solid #FCEE0A;border-radius:0;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.s-cyberpunk .ui-title{color:#FCEE0A;letter-spacing:.08em}
+.s-cyberpunk .ui-text{color:#9BE7FF}
+.s-cyberpunk .ui-btn{background:#FCEE0A;color:#000;border-radius:0;font-weight:900;letter-spacing:.1em}
+.s-luxmini .ui{background:#111}
+.s-luxmini .ui-card{background:#111;border-radius:0;padding:26px 14px}
+.s-luxmini .ui-title{color:#EDEDED;font-family:Georgia,serif;font-weight:400;letter-spacing:.35em;text-align:center}
+.s-luxmini .ui-text{color:#8E8E8E;text-align:center;font-size:.78rem}
+.s-luxmini .ui-btn{display:block;margin:0 auto;background:transparent;color:#EDEDED;border:1px solid #555;border-radius:0;letter-spacing:.3em;padding:8px 22px}
+.s-maximal .ui{background:repeating-linear-gradient(45deg,#FFD23F 0 16px,#FF5964 16px 32px,#118AB2 32px 48px)}
+.s-maximal .ui-card{background:#FFFDF5;border:4px double #7B2CBF;border-radius:18px 0 18px 0}
+.s-maximal .ui-title{color:#D90429;font-size:1.25rem}
+.s-maximal .ui-text{color:#073B4C;font-weight:600}
+.s-maximal .ui-btn{background:#06D6A0;color:#073B4C;border:3px solid #073B4C;border-radius:999px;font-weight:900}
+.s-gothic .ui{background:#0D0D0F}
+.s-gothic .ui-card{background:#16161A;border:1px solid #4A4A52;border-radius:0;color:#CFCFCF;box-shadow:inset 0 0 24px #000}
+.s-gothic .ui-title{font-family:Georgia,serif;letter-spacing:.2em;color:#D8D8D8;text-align:center}
+.s-gothic .ui-text{color:#9A9AA2;text-align:center}
+.s-gothic .ui-btn{display:block;margin:0 auto;background:#1E1E24;color:#CFCFCF;border:1px solid #6B6B76;border-radius:0;letter-spacing:.2em}
+.s-tecspec .ui{background:#F2F4F6}
+.s-tecspec .ui-card{background:#fff;border:1px solid #9AA5B1;border-radius:0;background-image:linear-gradient(#E4E9EE 1px,transparent 1px),linear-gradient(90deg,#E4E9EE 1px,transparent 1px);background-size:14px 14px}
+.s-tecspec .ui-title{font-family:"Courier New",monospace;font-size:.98rem;letter-spacing:.06em}
+.s-tecspec .ui-text{font-family:"Courier New",monospace;color:#4A5568;font-size:.78rem}
+.s-tecspec .ui-btn{background:#fff;border:1px solid #2E4A7A;color:#2E4A7A;border-radius:0;font-family:"Courier New",monospace}
+.s-genx .ui{background:linear-gradient(140deg,#0B3D5C,#0E7C61)}
+.s-genx .ui-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:14px;color:#EAFBF4;backdrop-filter:blur(4px)}
+.s-genx .ui-text{color:#CDEBDD}
+.s-genx .ui-btn{background:#B6FF5E;color:#083B2C;border-radius:999px;font-weight:700}
+.s-futurefunk .ui{background:linear-gradient(150deg,#2B1055,#7597DE)}
+.s-futurefunk .ui-card{background:#FFF1F6;border:3px solid #2B1055;border-radius:14px;box-shadow:6px 6px 0 #FF71CE}
+.s-futurefunk .ui-title{color:#2B1055}
+.s-futurefunk .ui-text{color:#5B4A8A}
+.s-futurefunk .ui-btn{background:#FF71CE;color:#fff;border:2px solid #2B1055;border-radius:999px;font-weight:700}
+.s-doodles .ui{background:#FFFDF4}
+.s-doodles .ui-card{background:#fff;border:2.5px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+.s-doodles .ui-title{color:#222}
+.s-doodles .ui-text{color:#555}
+.s-doodles .ui-btn{background:#FFD93D;border:2.5px solid #222;color:#222;border-radius:225px 15px 255px 15px/15px 255px 15px 225px;font-weight:700}
+.s-surveil .ui{background:#101216}
+.s-surveil .ui-card{background:#17191D;border:1px solid #333;border-radius:2px;color:#C9CED6;font-family:"Courier New",monospace}
+.s-surveil .ui-title{font-size:.9rem;letter-spacing:.1em}
+.s-surveil .ui-title::before{content:"● REC ";color:#E2001A}
+.s-surveil .ui-text{color:#8A919C;font-size:.78rem}
+.s-surveil .ui-btn{background:transparent;border:1px solid #555;color:#C9CED6;border-radius:0;font-family:"Courier New",monospace}
+.s-steampunk .ui{background:#2E2018}
+.s-steampunk .ui-card{background:linear-gradient(#4A3220,#3A2818);border:2px solid #B08D57;border-radius:6px;color:#E8D5B0;box-shadow:inset 0 0 0 3px #2E2018,inset 0 0 0 5px #8A6D3B}
+.s-steampunk .ui-title{font-family:Georgia,serif;color:#D9B36C;letter-spacing:.08em}
+.s-steampunk .ui-text{color:#C4A97E}
+.s-steampunk .ui-btn{background:linear-gradient(#C9A227,#8A6D3B);color:#2E2018;border:1px solid #5E4A22;border-radius:4px;font-family:Georgia,serif;font-weight:700}
+.s-acid .ui{background:#C6FF00}
+.s-acid .ui-card{background:#111;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;color:#C6FF00}
+.s-acid .ui-title{transform:skewX(-8deg);color:#FF00E5}
+.s-acid .ui-text{color:#E8FFB0}
+.s-acid .ui-btn{background:#00E5FF;color:#111;border-radius:999px;font-weight:900;transform:rotate(-3deg)}
+.s-glitch .ui{background:#0D0D0D}
+.s-glitch .ui-card{background:#141414;border:1px solid #333;border-radius:2px}
+.s-glitch .ui-title{color:#fff;text-shadow:2.5px 0 #FF004C,-2.5px 0 #00FFF9}
+.s-glitch .ui-text{color:#B5B5B5}
+.s-glitch .ui-btn{background:#fff;color:#000;border-radius:0;font-weight:700;box-shadow:3px 3px 0 #FF004C,-3px -3px 0 #00FFF9}
+.s-kidcore .ui{background:#FFF9DB}
+.s-kidcore .ui-card{background:#fff;border:3px solid #FFD43B;border-radius:22px;box-shadow:0 5px 0 #FFD43B}
+.s-kidcore .ui-title{color:#F76707}
+.s-kidcore .ui-text{color:#5F5F5F;font-weight:600}
+.s-kidcore .ui-btn{background:#4DABF7;color:#fff;border-radius:999px;font-weight:900;border:2px solid #1971C2}
+.s-naive .ui{background:#FDFBF5}
+.s-naive .ui-card{background:#fff;border:2px solid #3B3B3B;border-radius:6px 14px 8px 16px;transform:rotate(-.5deg)}
+.s-naive .ui-title{color:#E03131}
+.s-naive .ui-text{color:#555}
+.s-naive .ui-btn{background:#FFD43B;color:#3B3B3B;border:2px solid #3B3B3B;border-radius:12px 4px 12px 4px;font-weight:700}
+.s-blueprint .ui{background:#0B3D91}
+.s-blueprint .ui-card{background:#0B3D91;border:1.5px solid #DCEBFF;border-radius:0;color:#DCEBFF;background-image:linear-gradient(rgba(220,235,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(220,235,255,.14) 1px,transparent 1px);background-size:16px 16px}
+.s-blueprint .ui-title{font-family:"Courier New",monospace;letter-spacing:.1em}
+.s-blueprint .ui-text{color:#A9C6F5;font-family:"Courier New",monospace;font-size:.78rem}
+.s-blueprint .ui-btn{background:transparent;border:1.5px solid #DCEBFF;color:#DCEBFF;border-radius:0;font-family:"Courier New",monospace}
+</style>
+
+<article id="swiss">
+  <h3><span class="en">SWISS STYLE</span>スイス・スタイル</h3>
+  <p class="def">グリッドとサンセリフ体で組み立てる、清潔で機能的な国際様式。</p>
+  <ul class="feat"><li>厳密なグリッド構成と左揃えのタイポグラフィ</li><li>客観的な写真と余白の活用</li><li>ミューラー＝ブロックマンらが確立</li></ul>
+  <div class="sample s-swiss"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>情報量の多い業務系・一覧系画面の型として今も有効。「整った画面にして」の具体指定になる。</p>
+</article>
+
+<article id="bauhaus">
+  <h3><span class="en">BAUHAUS</span>バウハウス</h3>
+  <p class="def">幾何学と原色で「形態は機能に従う」を体現した、近代デザインの礎。</p>
+  <ul class="feat"><li>円・三角・四角の基本形と赤・青・黄の配色</li><li>装飾を排した合理性と機能美</li><li>後のモダンデザイン全体の出発点</li></ul>
+  <div class="sample s-bauhaus"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>教育・キッズ向けや、図形を活かしたロゴ／アイコン設計の参照に。画面全体だと硬くなりやすい。</p>
+</article>
+
+<article id="constructivism">
+  <h3><span class="en">CONSTRUCTIVISM</span>構成主義</h3>
+  <p class="def">赤・黒・白と斜めの構成で訴える、ソ連発の力強いポスター様式。</p>
+  <ul class="feat"><li>強い斜線と大胆な切り抜きコラージュ</li><li>赤・黒・白に絞った配色</li><li>リシツキー、ロトチェンコが代表</li></ul>
+  <div class="sample s-construct"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>告知バナーやキャンペーン面の「勢い」の指定に。常用UIには強すぎる。</p>
+</article>
+
+<article id="art-deco">
+  <h3><span class="en">ART DECO</span>アール・デコ</h3>
+  <p class="def">幾何学装飾と金色で彩る、1920〜30年代の豪華で直線的な様式。</p>
+  <ul class="feat"><li>放射状・段状の幾何学パターン</li><li>金と黒の高級感ある配色</li><li>摩天楼や映画館の装飾が典型</li></ul>
+  <div class="sample s-deco"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ホテル・ジュエリーなど「高級×レトロ」の世界観づくりに。ゲームのタイトル画面にも合う。</p>
+</article>
+
+<article id="art-nouveau">
+  <h3><span class="en">ART NOUVEAU</span>アール・ヌーヴォー</h3>
+  <p class="def">植物の蔓のような曲線で全体を覆う、19世紀末の有機的装飾様式。</p>
+  <ul class="feat"><li>流れるような曲線と植物モチーフ</li><li>ミュシャのポスターが象徴</li><li>枠そのものが装飾になる構図</li></ul>
+  <div class="sample s-nouveau"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>UI全体は重いが、イラストや装飾枠のテイスト指定に有効。ファンタジー系と相性がいい。</p>
+</article>
+
+<article id="modernism">
+  <h3><span class="en">MODERNISM</span>モダニズム</h3>
+  <p class="def">装飾を排し、シンプルさと機能性を追求した20世紀の主流様式。</p>
+  <ul class="feat"><li>明快な階層と無駄のない要素配置</li><li>ポール・ランド、ヴィネッリらが牽引</li><li>現代の企業デザインの基礎体力</li></ul>
+  <div class="sample s-modern"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>フラットやミニマルの親にあたる考え方。「ちゃんとした会社っぽく」の土台。</p>
+</article>
+
+<article id="brutalism">
+  <h3><span class="en">BRUTALISM</span>ブルータリズム</h3>
+  <p class="def">コンクリート打ち放しのような、粗く重厚で生々しい表現。</p>
+  <ul class="feat"><li>加工感のない素材むき出しの質感</li><li>巨大で無骨な要素配置</li><li>Webでは「素のHTML感」として転用された</li></ul>
+  <div class="sample s-brutal"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ニューブルータリズムの原点。あえての「無骨さ」が欲しい実験的画面向けで、常用には不向き。</p>
+</article>
+
+<article id="mid-century">
+  <h3><span class="en">MID-CENTURY MODERN</span>ミッドセンチュリー・モダン</h3>
+  <p class="def">有機的な形と幾何学が混ざる、1950年代の温かみあるモダン様式。</p>
+  <ul class="feat"><li>くすんだ中間色と有機的な曲線</li><li>イームズやソール・バスの世界</li><li>レトロだが古臭くないバランス</li></ul>
+  <div class="sample s-midcentury"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ライフスタイル系・インテリア系の世界観に。生成り基調の大樹のテーマとも親和性が高い。</p>
+</article>
+
+<article id="retro-70s">
+  <h3><span class="en">70'S RETRO</span>70年代レトロ</h3>
+  <p class="def">オレンジや茶の暖色、太いストライプと丸みのある書体の時代感。</p>
+  <ul class="feat"><li>アースカラーとサイケデリックな曲線</li><li>太く丸いタイポグラフィ</li><li>ミルトン・グレイザーが象徴</li></ul>
+  <div class="sample s-retro70"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>喫茶・音楽・古着など「昭和〜70年代」テーマの指定に。配色だけ借りる使い方も多い。</p>
+</article>
+
+<article id="experimental-type">
+  <h3><span class="en">EXPERIMENTAL TYPE</span>実験的タイポグラフィ</h3>
+  <p class="def">読みやすさを捨て、文字そのものを形やアートとして崩す手法。</p>
+  <ul class="feat"><li>重ね・回転・変形で文字を図形化</li><li>デヴィッド・カーソンが代表格</li><li>情報より印象を優先する</li></ul>
+  <div class="sample s-exptype"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>本文には絶対使わない。ポスター的なキービジュアルや、ゲームのロゴ文字の指定に。</p>
+</article>
+
+<article id="editorial-80s">
+  <h3><span class="en">80'S EDITORIAL</span>80年代エディトリアル</h3>
+  <p class="def">セリフ体とたっぷりの余白で魅せる、高級誌面のレイアウト様式。</p>
+  <ul class="feat"><li>大きなセリフ体の見出しと洗練された写真配置</li><li>余白の使い方が贅沢</li><li>ファビアン・バロンらの雑誌デザイン</li></ul>
+  <div class="sample s-editorial"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>読み物系・メディア系アプリの「誌面感」の指定に。ボタンは文字リンク化するのがこの様式の作法。</p>
+</article>
+
+<article id="punk">
+  <h3><span class="en">PUNK</span>パンク</h3>
+  <p class="def">切り貼り文字とコラージュで反体制のエネルギーを出すDIY様式。</p>
+  <ul class="feat"><li>新聞の切り抜きのようなバラバラの文字</li><li>コピー用紙とマーカーの手作り感</li><li>ジェイミー・リードのセックス・ピストルズ仕事が原点</li></ul>
+  <div class="sample s-punk"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>音楽・イベント系の尖った告知面に。読みにくさ自体が表現なので、範囲は絞る。</p>
+</article>
+
+<article id="postmodernism">
+  <h3><span class="en">POST-MODERNISM</span>ポスト・モダニズム</h3>
+  <p class="def">モダニズムへの反動。遊び心と皮肉と、異素材の混合で組み立てる。</p>
+  <ul class="feat"><li>規則をわざと外す配置と装飾の復活</li><li>異なる時代・様式のごちゃ混ぜ</li><li>ヴァインガルト、グライマンらが展開</li></ul>
+  <div class="sample s-postmod"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>「真面目すぎないで」の上位概念。崩しの方向性を決める相談の起点になる。</p>
+</article>
+
+<article id="deconstructivism">
+  <h3><span class="en">DECONSTRUCTIVISM</span>脱構築主義</h3>
+  <p class="def">形を一度解体し、歪ませ重ねて、予測不能なカオスとして再構成する。</p>
+  <ul class="feat"><li>傾き・ずれ・重なりが前提の構図</li><li>建築のザハ・ハディドらと同根</li><li>安定感のなさ自体がメッセージ</li></ul>
+  <div class="sample s-decon"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>操作画面には使えない。アート寄りの特設ページや演出シーンの指定に。</p>
+</article>
+
+<article id="psychedelic">
+  <h3><span class="en">PSYCHEDELIC</span>サイケデリック</h3>
+  <p class="def">渦巻くパターンと極彩色で、幻覚的な世界を描く60年代の様式。</p>
+  <ul class="feat"><li>歪んだ文字と渦巻く有機パターン</li><li>ぶつかるような高彩度配色</li><li>横尾忠則のポスターが日本の代表</li></ul>
+  <div class="sample s-psych"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>音楽イベントやフェスの告知面に。長時間見る画面には使わない。</p>
+</article>
+
+<article id="synthwave">
+  <h3><span class="en">SYNTHWAVE</span>シンセウェーブ</h3>
+  <p class="def">ネオンと夕日とグリッドで描く、80年代の想像した未来の風景。</p>
+  <ul class="feat"><li>ピンク〜紫のネオングラデーション</li><li>地平線へ消えるワイヤーフレームのグリッド</li><li>音楽ジャンルと一体で広まった</li></ul>
+  <div class="sample s-synthwave"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>レースゲームや音楽ゲームの世界観指定に鉄板。どんぐり系の対戦演出にも転用可。</p>
+</article>
+
+<article id="italo-disco">
+  <h3><span class="en">ITALO DISCO</span>イタロ・ディスコ</h3>
+  <p class="def">トロピカルで派手、グラマラスなイタリア発ディスコ文化の様式。</p>
+  <ul class="feat"><li>南国色とキラキラした装飾</li><li>楽しさ優先の色彩設計</li><li>80年代ユーロポップのジャケットが典型</li></ul>
+  <div class="sample s-italo"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>夏・パーティ系のキャンペーン面に。「陽気で派手」の具体指定として。</p>
+</article>
+
+<article id="new-wave">
+  <h3><span class="en">NEW WAVE</span>ニュー・ウェーブ</h3>
+  <p class="def">パンクの後に来た、明るい色と不規則グリッドの80年代様式。</p>
+  <ul class="feat"><li>ドット柄や幾何学の散らし配置</li><li>ピーター・サヴィルのレコードジャケットが象徴</li><li>整然としないことを意図したレイアウト</li></ul>
+  <div class="sample s-newwave"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>音楽・カルチャー系の尖りすぎない個性付けに。</p>
+</article>
+
+<article id="pop-art">
+  <h3><span class="en">POP ART</span>ポップアート</h3>
+  <p class="def">大衆文化を題材に、網点と太い輪郭と鮮やかな色で描く様式。</p>
+  <ul class="feat"><li>漫画の印刷のようなドット（網点）表現</li><li>ウォーホル、リキテンスタインが代表</li><li>広告や商品そのものを芸術化する視点</li></ul>
+  <div class="sample s-popart"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>セール告知やポップなゲームのUIに。「漫画っぽく目立たせて」の指定になる。</p>
+</article>
+
+<article id="memphis">
+  <h3><span class="en">MEMPHIS</span>メンフィス</h3>
+  <p class="def">ジグザグやドット、パステルと原色を散らす80年代の幾何学模様。</p>
+  <ul class="feat"><li>意味のない図形をリズムよく配置</li><li>ソットサス率いるメンフィス・グループ発</li><li>90年代の子供向けデザインにも影響</li></ul>
+  <div class="sample s-memphis"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>背景パターンの味付けに最適。面全体ではなく「柄だけメンフィスで」が実用ライン。</p>
+</article>
+
+<article id="grunge">
+  <h3><span class="en">GRUNGE</span>グランジ</h3>
+  <p class="def">破れ・汚れ・乱雑さを意図的に取り込む、90年代の反骨様式。</p>
+  <ul class="feat"><li>擦れた質感と汚れたテクスチャ</li><li>整わないレイアウトと手書き風の文字</li><li>デヴィッド・カーソンの誌面が象徴</li></ul>
+  <div class="sample s-grunge"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>バンド・スケート系の世界観に。「きれいにしすぎないで」の具体化。</p>
+</article>
+
+<article id="web1">
+  <h3><span class="en">WEB 1.0</span>Web 1.0</h3>
+  <p class="def">青リンク・GIF・素朴なボタンでできた、インターネット初期の様式。</p>
+  <ul class="feat"><li>グレーの地にTimes系フォント、青い下線リンク</li><li>立体ボタンや区切り線など当時の部品感</li><li>初期Yahoo!やGeoCitiesの空気</li></ul>
+  <div class="sample s-web1"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ネタ・懐古枠として強い。「昔の個人サイト風にして」という指示はこの様式で再現できる。</p>
+</article>
+
+<article id="y2k">
+  <h3><span class="en">Y2K</span>Y2K</h3>
+  <p class="def">メタリックと半透明プラスチックで描いた、2000年頃の未来感。</p>
+  <ul class="feat"><li>銀色・水色・透明感のある素材表現</li><li>丸みのある近未来的フォルム</li><li>サイバーな楽観主義が基調</li></ul>
+  <div class="sample s-y2k"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>若年層向けに再流行中。「平成の未来感」の指定に。ガジェット系とも好相性。</p>
+</article>
+
+<article id="bubbleglam">
+  <h3><span class="en">BUBBLEGLAM</span>バブルグラム</h3>
+  <p class="def">パステルとキラキラで固めた、2000年代的なガーリーポップ様式。</p>
+  <ul class="feat"><li>ピンク基調のパステルカラー</li><li>星やハートのきらめき装飾</li><li>サンリオ的世界観と同根</li></ul>
+  <div class="sample s-bubbleglam"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>キッズ・女子向けの「かわいい」の一形態。対象が明確なときだけ使う。</p>
+</article>
+
+<article id="cyberpop">
+  <h3><span class="en">CYBERPOP</span>サイバーポップ</h3>
+  <p class="def">サイバーパンクとポップカルチャーの融合。ネオン×アニメ×ハイテク。</p>
+  <ul class="feat"><li>蛍光色とアニメ的キャラクター要素</li><li>村上隆のスーパーフラットとも響き合う</li><li>情報量の多いにぎやかな画面</li></ul>
+  <div class="sample s-cyberpop"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>アキバ系・ゲーム系の世界観に。日常系アプリには強すぎる。</p>
+</article>
+
+<article id="chromecore">
+  <h3><span class="en">CHROMECORE</span>クロームコア</h3>
+  <p class="def">液体金属のような反射と、3D的で有機的なフォルムの様式。</p>
+  <ul class="feat"><li>クローム質感の文字やオブジェ</li><li>Y2Kの現代的な進化形</li><li>レンダリング前提の立体表現</li></ul>
+  <div class="sample s-chrome"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ロゴやキービジュアルの質感指定に。UI部品全体に広げると重くなる。</p>
+</article>
+
+<article id="vaporwave">
+  <h3><span class="en">VAPORWAVE</span>ヴェイパーウェイヴ</h3>
+  <p class="def">ピンクと紫、彫像と初期PCロゴが漂う、ノスタルジックでシュールな様式。</p>
+  <ul class="feat"><li>夕焼け色のグラデーションとグリッド</li><li>ギリシャ彫像やレトロPCのモチーフ</li><li>ネット文化発の音楽＋美学</li></ul>
+  <div class="sample s-vapor"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>シンセウェーブより「夢っぽく抜けた」世界観が欲しいときに。音楽系と好相性。</p>
+</article>
+
+<article id="cyberpunk">
+  <h3><span class="en">CYBERPUNK</span>サイバーパンク</h3>
+  <p class="def">高度なテクノロジーと荒廃した生活が同居する、雨とネオンの世界観。</p>
+  <ul class="feat"><li>暗い市街に多言語のネオン看板</li><li>シド・ミード、大友克洋らが描いた未来像</li><li>黄色やシアンの警告色が効く</li></ul>
+  <div class="sample s-cyberpunk"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ゲームの世界観指定として鉄板級。日常アプリでは、ダークテーマの「尖らせ方」の参照になる。</p>
+</article>
+
+<article id="luxury-minimal">
+  <h3><span class="en">LUXURY MINIMAL</span>ラグジュアリー・ミニマル</h3>
+  <p class="def">高級フォントと広大な余白で、静寂と洗練を演出する様式。</p>
+  <ul class="feat"><li>黒と白と、細い文字の世界</li><li>余白そのものが高級感の源泉</li><li>ファッション誌・高級ブランドの定番</li></ul>
+  <div class="sample s-luxmini"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ミニマリズムとの違いは「品格の演出」。高価格帯サービスの画面指定に。</p>
+</article>
+
+<article id="maximalism">
+  <h3><span class="en">MAXIMALISM</span>マキシマリズム</h3>
+  <p class="def">「More is More」。色も柄も情報も詰め込む、ミニマリズムの対極。</p>
+  <ul class="feat"><li>ぶつかる配色と柄on柄</li><li>装飾の過剰さがエネルギーになる</li><li>グッチのミケーレ時代が象徴</li></ul>
+  <div class="sample s-maximal"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ECのセール面や祭り系イベント面に。「にぎやかに」の上限側の指定として。</p>
+</article>
+
+<article id="gothic">
+  <h3><span class="en">GOTHIC</span>ゴシック</h3>
+  <p class="def">黒と複雑な装飾、ブラックレター書体で神秘的な暗さを描く様式。</p>
+  <ul class="feat"><li>黒基調と銀・灰の陰影</li><li>尖塔や薔薇など中世的モチーフ</li><li>マックイーンのファッションが現代の顔</li></ul>
+  <div class="sample s-gothic"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ダークファンタジー系ゲームの世界観に。百鬼絵巻のような和風ホラーとは別系統の「暗さ」。</p>
+</article>
+
+<article id="tec-spec">
+  <h3><span class="en">TEC SPEC</span>テック・スペック</h3>
+  <p class="def">設計図のような細線・グリッド・数値で構成する、データ的な美学。</p>
+  <ul class="feat"><li>寸法線、座標、等幅フォントの多用</li><li>装飾ではなく情報の密度で魅せる</li><li>ラムスの機能美とも通じる</li></ul>
+  <div class="sample s-tecspec"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>計測・ログ・業務ツール系の「精密感」の指定に。開発者向け画面と好相性。</p>
+</article>
+
+<article id="genx-soft-club">
+  <h3><span class="en">GEN X SOFT CLUB</span>ジェネレーションX ソフトクラブ</h3>
+  <p class="def">90年代後半のクラブ文化発。未来的な青緑と、ぼやけた光の表現。</p>
+  <ul class="feat"><li>深い青・緑と柔らかい発光</li><li>デザイナーズ・リパブリックの世界</li><li>レイヴ／クラブフライヤーの空気</li></ul>
+  <div class="sample s-genx"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>音楽・ナイト系の少し夢幻的な世界観に。グラスモーフィズムの先祖とも言える質感。</p>
+</article>
+
+<article id="future-funk">
+  <h3><span class="en">FUTURE FUNK</span>フューチャーファンク</h3>
+  <p class="def">日本の80年代アニメとファンクを融合した、レトロポップな様式。</p>
+  <ul class="feat"><li>シティポップのジャケット的世界観</li><li>ピンクと紫の夕景グラデーション</li><li>Night Tempo らの音楽シーンと一体</li></ul>
+  <div class="sample s-futurefunk"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>音楽ゲームや「昭和ポップ×未来」の指定に。ヴェイパーウェイヴより明るく踊れる側。</p>
+</article>
+
+<article id="type-doodles">
+  <h3><span class="en">TYPE DOODLES</span>タイプ・ドゥードゥル</h3>
+  <p class="def">手書きの落書きを文字に組み合わせた、親しみやすく遊び心のある表現。</p>
+  <ul class="feat"><li>手描き線のゆらぎと不揃いさ</li><li>長場雄のイラストが象徴</li><li>「上手すぎない」ことが価値になる</li></ul>
+  <div class="sample s-doodles"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>オンボーディングや空状態の「ゆるさ」の指定に。手書き風の枠線だけでも空気が変わる。</p>
+</article>
+
+<article id="surveillance">
+  <h3><span class="en">SURVEILLANCE</span>サーベイランス</h3>
+  <p class="def">監視カメラ映像のような、ノイズとタイムスタンプの冷ややかな表現。</p>
+  <ul class="feat"><li>低画質・モノクロ・時刻表示</li><li>匿名性と「見られている」感覚</li><li>社会派アートの文脈が強い</li></ul>
+  <div class="sample s-surveil"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ホラーや謎解き系の演出に。防犯カメラ系アプリの「それっぽさ」にも直結する。</p>
+</article>
+
+<article id="steampunk">
+  <h3><span class="en">STEAMPUNK</span>スチームパンク</h3>
+  <p class="def">蒸気機関と歯車、真鍮と革で描く、19世紀が発展したSF世界。</p>
+  <ul class="feat"><li>真鍮色と焦げ茶の素材感</li><li>歯車・計器・リベットの装飾</li><li>映画『スチームボーイ』が映像の代表</li></ul>
+  <div class="sample s-steampunk"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>ゲームの世界観指定の定番。UI部品を「計器盤」に寄せる発想が使える。</p>
+</article>
+
+<article id="acid">
+  <h3><span class="en">ACID</span>アシッド</h3>
+  <p class="def">強烈な蛍光色と歪んだテクスチャで攻める、実験的で攻撃的な様式。</p>
+  <ul class="feat"><li>目に痛いほどの蛍光色の衝突</li><li>液状に歪むフォルム</li><li>アシッドハウスのフライヤーが源流</li></ul>
+  <div class="sample s-acid"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>若年層向けストリート系の尖り指定に。可読性は犠牲になる前提で。</p>
+</article>
+
+<article id="glitch">
+  <h3><span class="en">GLITCH</span>グリッチ</h3>
+  <p class="def">デジタル画像のノイズやエラーを、意図的に表現へ取り込む様式。</p>
+  <ul class="feat"><li>RGBずれ、走査線、ブロックノイズ</li><li>「壊れている」ことの美学</li><li>ローザ・メンクマンらが理論化</li></ul>
+  <div class="sample s-glitch"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>エラー画面や演出の「異常感」に。本物のバグと誤認されない範囲で使う。</p>
+</article>
+
+<article id="kidcore">
+  <h3><span class="en">KIDCORE</span>キッドコア</h3>
+  <p class="def">玩具のような原色とニコちゃんマークが並ぶ、子供時代の懐かし様式。</p>
+  <ul class="feat"><li>鮮やかな原色と大きなアイコン</li><li>リサ・フランクや増田セバスチャンの世界</li><li>90年代の子供文化の引用</li></ul>
+  <div class="sample s-kidcore"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>キッズ向けの分かりやすさの上限側。大きなボタンと原色は、子供用UIの実務にも通じる。</p>
+</article>
+
+<article id="naive">
+  <h3><span class="en">NAÏVE</span>ナイーブ</h3>
+  <p class="def">子供が描いたような、素朴で計算されていない純粋な表現。</p>
+  <ul class="feat"><li>不器用な線と素直な色使い</li><li>アンリ・ルソーら素朴派の系譜</li><li>「下手うま」の温かさ</li></ul>
+  <div class="sample s-naive"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>日記・育児・手作り系の「素朴さ」の指定に。タイプ・ドゥードゥルよりさらに無垢な側。</p>
+</article>
+
+<article id="blueprint">
+  <h3><span class="en">BLUEPRINT</span>ブループリント</h3>
+  <p class="def">青写真。青地に白線で描かれた、設計図そのもののテクニカルな様式。</p>
+  <ul class="feat"><li>青背景＋白線＋方眼グリッド</li><li>寸法や注記がそのまま装飾になる</li><li>テック・スペックの青版と言える</li></ul>
+  <div class="sample s-blueprint"><div class="ui"><div class="ui-card"><div class="ui-title">見出しテキスト</div><p class="ui-text">カードの本文です。スタイルの違いを見比べるための共通サンプル。</p><button class="ui-btn">ボタン</button></div></div></div>
+  <p class="memo"><b>アプリでは：</b>DIY・設計・回路系ツールの世界観に。たび帖の「設計メモ」的な面にも転用できる色使い。</p>
+</article>
+</div>
+</main>
+<footer>
+  テーマ辞典 ― アプリ開発辞典プロジェクト<br>
+  分類の出典：<a href="https://www.fashionsnap.com/article/2026-04-06/50-design-styles/">FASHIONSNAP「50の主要デザインスタイル総まとめ」</a>（特徴は要約、サンプルとアプリ向けメモは本辞典オリジナル）
+</footer>
+</body>
+</html>
